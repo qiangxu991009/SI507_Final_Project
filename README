@@ -1,0 +1,96 @@
+SI507 Final Project - ATP Tennis Doubles Network
+=================================================
+
+Project Overview
+This project analyzes ATP professional men's doubles tennis partnerships through a network/graph structure. The network reveals collaboration patterns among ATP players, identifying highly connected players and exploring how partnerships change across different years and court surfaces.
+
+Network Structure
+Nodes: ATP professional tennis players
+Node attributes:
+  - Name: Player's full name (first and last)
+  - Height: Height in centimeters
+  - Country: Country represented
+  - Birthdate: Date of birth
+  - Hand: Playing hand preference
+
+Edges: Partnership relationships between two players in doubles matches
+Edge attributes:
+  - Year: The year(s) when the matches happen and partnership was active
+  - Court Type: The surface type where they played (Hard, Clay, Carpet,or Grass)
+
+Data Sources
+1. Jeff Sackmann ATP Tennis Dataset
+   URL: https://github.com/JeffSackmann/tennis_atp
+   Format: CSV files
+   Key files used: atp_matches_Doubles_[year].csv for multiple years
+   This dataset provides match-level data including doubles partnerships, which is used to create edges.
+
+2. Huge Tennis Dataset
+   URL: https://www.kaggle.com/datasets/guillemservera/tennis
+   Format: SQLite database
+   Key data used: players
+   This dataset provides biographical information about players, including name, height, country, birthdate, hand preference, which is used to create nodes.
+
+Data Acsess and caching
+- CSV files are downloaded from the JeffSackmann GitHub repository. 
+- SQLite database is downloaded from Kaggle Huge tennis Dataset.
+- Match data from CSV files is processed and concatenated using pandas
+- Player data is queried from SQLite database
+- All processed data is cached in JSON format
+   - Cache files are stored in 'data/' directory
+   - On first run, data is loaded from sources and cached
+   - On subsequent runs, data is loaded from cache if available
+
+Data Summary
+Match Data (from Jeff Sackmann dataset):
+  - tourney_date: Tournament date
+  - surface: Court surface type (Hard, Clay, Grass, Carpet)
+  - winner_name: Name of winning player 1
+  - winner_name_2: Name of winning player 2 (doubles partner)
+  - loser_name: Name of losing player 1
+  - loser_name_2: Name of losing player 2 (doubles partner)
+
+Player Data (from Huge Tennis dataset):
+  - name_first: Player's first name
+  - name_last: Player's last name
+  - hand: Playing hand (R for right, L for left, U for unknown)
+  - dob: Date of birth
+  - ioc: Country code (3-letter IOC code)
+  - height: Height in centimeters
+
+The program integrates these datasets by:
+  - Using player names as the common key
+  - Building edges from match partnerships
+  - Creating player nodes with palyer information
+  - Adding year and surface information on edges
+
+User Interactions
+The program provides four modes of interaction through a text-based 
+command-line menu. By following the prompt, users can input number to choose function or exit and press enter to continue.
+
+1. PLAYER SEARCH
+   - User enters a player's name (or partial name)
+   - Program searches the network and returns matching player(s)
+   - Results display player name and basic information
+2. PLAYER INFORMATION DISPLAY
+   - After finding a player, view their complete profile
+   - Displays Full name, height, country, birthdate, playing hand
+   - Shows complete list of all doubles partners
+   - Indicates number of unique partnerships
+3. NETWORK FILTERING
+   - Filter partnerships by year range
+   - Filter partnerships by court surface type
+   - View which partnerships were active under specific conditions
+4. CENTRALITY RANKING
+   - Calculates degree centrality for all players
+   - Identifies most connected players (those with most partners)
+   - Displays top N players ranked by partnership count
+   - Reveals most collaborative players in the network
+
+Project Files
+- main.py
+- data_loader.py
+- network_builder.py
+- interaction.py
+- README.txt
+- data folder
